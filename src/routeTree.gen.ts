@@ -18,6 +18,7 @@ import { Route as AdminCourseIndexRouteImport } from './routes/_admin/course/ind
 import { Route as AdminCourseNewRouteImport } from './routes/_admin/course/new'
 import { Route as AdminDepartmentIndexRouteImport } from './routes/_admin/department/index'
 import { Route as AdminDepartmentNewRouteImport } from './routes/_admin/department/new'
+import { Route as AdminEnrollmentIndexRouteImport } from './routes/_admin/enrollment/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -63,6 +64,11 @@ const AdminDepartmentNewRoute = AdminDepartmentNewRouteImport.update({
   path: '/department/new',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminEnrollmentIndexRoute = AdminEnrollmentIndexRouteImport.update({
+  id: '/enrollment/',
+  path: '/enrollment/',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/department/new': typeof AdminDepartmentNewRoute
   '/course/': typeof AdminCourseIndexRoute
   '/department/': typeof AdminDepartmentIndexRoute
+  '/enrollment/': typeof AdminEnrollmentIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/department/new': typeof AdminDepartmentNewRoute
   '/course': typeof AdminCourseIndexRoute
   '/department': typeof AdminDepartmentIndexRoute
+  '/enrollment': typeof AdminEnrollmentIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/_admin/department/new': typeof AdminDepartmentNewRoute
   '/_admin/course/': typeof AdminCourseIndexRoute
   '/_admin/department/': typeof AdminDepartmentIndexRoute
+  '/_admin/enrollment/': typeof AdminEnrollmentIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/department/new'
     | '/course/'
     | '/department/'
+    | '/enrollment/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/department/new'
     | '/course'
     | '/department'
+    | '/enrollment'
   id:
     | '__root__'
     | '/'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/_admin/department/new'
     | '/_admin/course/'
     | '/_admin/department/'
+    | '/_admin/enrollment/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -202,6 +214,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDepartmentNewRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/enrollment/': {
+      id: '/_admin/enrollment/'
+      path: '/enrollment'
+      fullPath: '/enrollment/'
+      preLoaderRoute: typeof AdminEnrollmentIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
@@ -211,6 +230,7 @@ interface AdminRouteChildren {
   AdminDepartmentNewRoute: typeof AdminDepartmentNewRoute
   AdminCourseIndexRoute: typeof AdminCourseIndexRoute
   AdminDepartmentIndexRoute: typeof AdminDepartmentIndexRoute
+  AdminEnrollmentIndexRoute: typeof AdminEnrollmentIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -219,6 +239,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminDepartmentNewRoute: AdminDepartmentNewRoute,
   AdminCourseIndexRoute: AdminCourseIndexRoute,
   AdminDepartmentIndexRoute: AdminDepartmentIndexRoute,
+  AdminEnrollmentIndexRoute: AdminEnrollmentIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)

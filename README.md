@@ -9,6 +9,10 @@ pnpm install
 pnpm dev
 ```
 
+The admin dev server starts on port `3001` to avoid conflicting with an LMS
+web app using port `3000`. If port `3001` is already occupied, Vite selects
+the next available port and prints its URL in the terminal.
+
 # Building For Production
 
 To build this application for production:

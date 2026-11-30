@@ -24,8 +24,8 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   {
-    label: 'Dashboard',
-    to: '/dashboard',
+    label: 'Enrollments',
+    to: '/enrollment',
     icon: <LayoutDashboard className="size-4" />,
   },
   {
